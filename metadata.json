@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Ridge",
+  "description": "Architectural loft conversions and interactive 3D loft designer across London. Fixed-price dormer, hip-to-gable, mansard, and rooflight builds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
