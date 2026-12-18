@@ -198,6 +198,7 @@ export const ReviewsAndFaq: React.FC<ReviewsAndFaqProps> = ({
                 src={IMAGES.heroSkylight}
                 alt="Skylight view above completed timber loft suite"
                 decoding="async"
+                loading="lazy"
                 referrerPolicy="no-referrer"
                 className="absolute inset-0 h-[116%] w-full object-cover opacity-35 will-change-transform"
                 style={{ transform: 'translate3d(0, 0, 0) scale(1.06)' }}

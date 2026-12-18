@@ -3,13 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BuildTimeline } from './components/BuildTimeline';
 import { CrossingMarquee } from './components/CrossingMarquee';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { LoftStudio3D } from './components/LoftStudio3D';
 import { LoftTypesExplorer } from './components/LoftTypesExplorer';
+
+// Code-split: three.js + the 3D studio are heavy (~600kB+) and not needed
+// for first paint. Loading them lazily keeps the initial bundle small so
+// the rest of the page becomes interactive immediately.
+const LoftStudio3D = lazy(() =>
+  import('./components/LoftStudio3D').then((m) => ({ default: m.LoftStudio3D }))
+);
 import { ScrollProgressLine } from './components/MotionPrimitives';
 import { ReviewsAndFaq } from './components/ReviewsAndFaq';
 import { ValueAndProjects } from './components/ValueAndProjects';
@@ -82,13 +88,21 @@ export default function App() {
           onConfigureInStudio={handleConfigureInStudio}
         />
 
-        <LoftStudio3D
-          selectedLoft={selectedLoft}
-          onSelectLoft={setSelectedLoft}
-          savedDesigns={savedDesigns}
-          onSaveDesign={handleSaveDesign}
-          onDeleteDesign={handleDeleteDesign}
-        />
+        <Suspense
+          fallback={
+            <div className="flex h-[520px] w-full items-center justify-center bg-[#0F172A] text-sm text-[#94A3B8]">
+              Loading 3D studio…
+            </div>
+          }
+        >
+          <LoftStudio3D
+            selectedLoft={selectedLoft}
+            onSelectLoft={setSelectedLoft}
+            savedDesigns={savedDesigns}
+            onSaveDesign={handleSaveDesign}
+            onDeleteDesign={handleDeleteDesign}
+          />
+        </Suspense>
 
         <BuildTimeline />
 

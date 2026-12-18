@@ -41,6 +41,7 @@ const BeforeAfterSlider: React.FC<{
         src={afterSrc}
         alt={altAfter}
         decoding="async"
+        loading="lazy"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -50,6 +51,7 @@ const BeforeAfterSlider: React.FC<{
         src={beforeSrc}
         alt={altBefore}
         decoding="async"
+        loading="lazy"
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover"
         style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
@@ -349,6 +351,7 @@ export const ValueAndProjects: React.FC<ValueAndProjectsProps> = ({
                         src={project.imageAfter}
                         alt={`${project.borough} ${project.roomLabel}`}
                         decoding="async"
+                        loading="lazy"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
                       />
